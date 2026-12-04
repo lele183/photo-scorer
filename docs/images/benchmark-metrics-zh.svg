@@ -27,9 +27,9 @@
 
   <!-- ROW 1: 4 KPI CARDS (y=82..164) -->
   <rect x="28" y="82" width="254" height="82" rx="10" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
-  <text x="44" y="103" class="sans" font-size="10.5" font-weight="700" fill="#5aa9e6">全库摊薄单图 TOKEN</text>
-  <text x="44" y="133" class="mono" font-size="24" font-weight="700" fill="#eceae4">8.60 tok</text>
-  <text x="44" y="153" class="sans" font-size="11" fill="#9398a5">仅评分 4.69 · 纯本地模式 0 Token</text>
+  <text x="44" y="103" class="sans" font-size="10.5" font-weight="700" fill="#5aa9e6">全库摊薄 TOKEN（每千张 / 单图）</text>
+  <text x="44" y="133" class="mono" font-size="20" font-weight="700" fill="#eceae4">8.60K / 千张<tspan font-size="11" font-weight="500" fill="#9398a5"> (8.60/图)</tspan></text>
+  <text x="44" y="153" class="sans" font-size="11" fill="#9398a5">仅评分 4.69K/千张 · 纯本地 0 Token</text>
 
   <rect x="298" y="82" width="254" height="82" rx="10" fill="#13151a" stroke="#34b37e" stroke-opacity="0.6" stroke-width="1.2"/>
   <text x="314" y="103" class="sans" font-size="10.5" font-weight="700" fill="#34b37e">相比逐张直调 VLM 节省</text>
@@ -105,7 +105,7 @@
   <text x="391" y="406" class="sans" font-size="10" fill="#9398a5">40 张 · 高精细视觉模型*</text>
   <text x="391" y="421" class="sans" font-size="10" fill="#9398a5">生成中英标题与配文</text>
 
-  <text x="46" y="446" class="sans" font-size="10" fill="#9398a5">*若配文改用轻量视觉模型约 850–1,000 tok/张；关闭配文则全库仅 4.69 tok/原始图。</text>
+  <text x="46" y="446" class="sans" font-size="10" fill="#9398a5">*配文换轻量模型约 850–1,000/张；关配文仅 4.69K/千张（4.69/图）。</text>
 
   <!-- ROW 2 RIGHT: STAGE RUNTIME & THROUGHPUT (x=568..1092, y=180..456) -->
   <rect x="568" y="180" width="524" height="276" rx="12" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>

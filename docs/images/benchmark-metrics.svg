@@ -27,9 +27,9 @@
 
   <!-- ROW 1: 4 KPI CARDS (y=82..164) -->
   <rect x="28" y="82" width="254" height="82" rx="10" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
-  <text x="44" y="103" class="mono" font-size="10.5" font-weight="700" fill="#5aa9e6">TOKENS / SOURCE PHOTO</text>
-  <text x="44" y="133" class="mono" font-size="24" font-weight="700" fill="#eceae4">8.60 tok</text>
-  <text x="44" y="153" class="sans" font-size="11" fill="#9398a5">4.69 scoring-only · 0 in local_only</text>
+  <text x="44" y="103" class="mono" font-size="10.5" font-weight="700" fill="#5aa9e6">TOKENS / 1K &amp; PER PHOTO</text>
+  <text x="44" y="133" class="mono" font-size="21" font-weight="700" fill="#eceae4">8.60K / 1k<tspan font-size="11.5" font-weight="500" fill="#9398a5"> (8.60/img)</tspan></text>
+  <text x="44" y="153" class="sans" font-size="11" fill="#9398a5">4.69K/1k scoring-only · 0 local_only</text>
 
   <rect x="298" y="82" width="254" height="82" rx="10" fill="#13151a" stroke="#34b37e" stroke-opacity="0.6" stroke-width="1.2"/>
   <text x="314" y="103" class="mono" font-size="10.5" font-weight="700" fill="#34b37e">SAVED VS DIRECT VLM</text>
@@ -105,7 +105,7 @@
   <text x="391" y="406" class="sans" font-size="10" fill="#9398a5">40 · High-Detail LLM*</text>
   <text x="391" y="421" class="mono" font-size="10" fill="#9398a5">EN/ZH titles &amp; captions</text>
 
-  <text x="46" y="446" class="sans" font-size="10" fill="#9398a5">*Fast Vision LLM captions ~850–1,000 tok/img; disable captions -&gt; 4.69 tok/source photo.</text>
+  <text x="46" y="446" class="sans" font-size="10" fill="#9398a5">*Fast LLM captions ~850–1,000/img; captions off -&gt; 4.69K/1k (4.69/img).</text>
 
   <!-- ROW 2 RIGHT: STAGE RUNTIME & THROUGHPUT (x=568..1092, y=180..456) -->
   <rect x="568" y="180" width="524" height="276" rx="12" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
