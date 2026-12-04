@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 490" role="img" aria-labelledby="title desc">
+  <title id="title">Stage 2 Set-of-Mark Contact Sheet and Darkroom Review Studio</title>
+  <desc id="desc">Visual illustration showing how 9 candidate photos are packed into a labeled 3x3 contact sheet for Vision LLM screening, narrowed via Stage 3 audit and MMR diversity, and reviewed in the Darkroom Accept/Decline UI.</desc>
+  <defs>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1.5 1.5 L8.5 5 L1.5 8.5 z" fill="#d99b43"/>
+    </marker>
+    <clipPath id="cellClip">
+      <rect x="0" y="0" width="110" height="96" rx="6"/>
+    </clipPath>
+    <clipPath id="cardImgClip">
+      <path d="M0 8 Q0 0 8 0 L232 0 Q240 0 240 8 L240 76 L0 76 Z"/>
+    </clipPath>
+    <linearGradient id="skyWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b213a"/>
+      <stop offset="55%" stop-color="#8c4a32"/>
+      <stop offset="100%" stop-color="#d99b43"/>
+    </linearGradient>
+    <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1e3a5f"/>
+    </linearGradient>
+    <linearGradient id="skyDusk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#182235"/>
+      <stop offset="60%" stop-color="#3a4c6e"/>
+      <stop offset="100%" stop-color="#d98b4e"/>
+    </linearGradient>
+    <linearGradient id="woodWarm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c1e16"/>
+      <stop offset="100%" stop-color="#5c3c28"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="490" rx="16" fill="#0b0c0f" stroke="#252932" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="28" y="18" width="32" height="32" rx="8" fill="#1a1d24" stroke="#373e4c" stroke-width="1.2"/>
+  <rect x="36" y="26" width="6" height="6" rx="1" fill="#d99b43"/>
+  <rect x="46" y="26" width="6" height="6" rx="1" fill="#5aa9e6"/>
+  <rect x="36" y="36" width="6" height="6" rx="1" fill="#34b37e"/>
+  <rect x="46" y="36" width="6" height="6" rx="1" fill="#9398a5"/>
+  <text x="72" y="32" class="sans" font-size="18" font-weight="700" fill="#eceae4">Contact Sheet Screening &amp; Darkroom Review</text>
+  <text x="72" y="50" class="sans" font-size="12" fill="#9398a5">Pack 9 candidates per Set-of-Mark grid for low-token VLM ranking, then Accept / Decline in the Darkroom Studio</text>
+
+  <rect x="868" y="20" width="224" height="28" rx="14" fill="#13151a" stroke="#252932" stroke-width="1.2"/>
+  <text x="980" y="38" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#d99b43">SET-OF-MARK + DARKROOM UI</text>
+
+  <line x1="28" y1="66" x2="1092" y2="66" stroke="#252932" stroke-width="1"/>
+
+  <!-- LEFT PANEL: 3x3 CONTACT SHEET -->
+  <rect x="28" y="82" width="452" height="384" rx="12" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
+  <text x="48" y="106" class="sans" font-size="13.5" font-weight="700" fill="#eceae4">Stage 2 · 3×3 Contact Sheet (1152×1152)</text>
+  <text x="460" y="106" text-anchor="end" class="mono" font-size="11" fill="#5aa9e6">Sheet A</text>
+
+  <!-- 3x3 Grid: origin (79, 122), cell 110x96, gap 10 -->
+  <!-- A1: MAYBE (sky) -->
+  <g transform="translate(79, 122)">
+    <g clip-path="url(#cellClip)">
+      <rect width="110" height="96" fill="url(#skyDusk)"/>
+      <rect x="0" y="64" width="110" height="32" fill="#141820"/>
+      <path d="M20 96 L20 34 Q55 8 90 34 L90 96 Z" fill="#0d1016" stroke="#d99b43" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="55" cy="46" r="10" fill="#e5ab56" opacity="0.65"/>
+    </g>
+    <rect width="110" height="96" rx="6" fill="none" stroke="#5aa9e6" stroke-width="2"/>
+    <rect x="6" y="6" width="26" height="16" rx="4" fill="#0b0c0f" fill-opacity="0.88"/>
+    <text x="19" y="17.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#eceae4">A1</text>
+    <rect x="58" y="6" width="46" height="16" rx="4" fill="#132638" stroke="#5aa9e6" stroke-width="0.9"/>
+    <text x="81" y="17" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#5aa9e6">MAYBE</text>
+  </g>
+
+  <!-- A2: STRONG (amber) -->
+  <g transform="translate(199, 122)">
+    <g clip-path="url(#cellClip)">
+      <rect width="110" height="96" fill="url(#skyWarm)"/>
+      <circle cx="76" cy="42" r="14" fill="#f7c873"/>
+      <path d="M0 96 L0 64 L32 46 L68 68 L94 52 L110 62 L110 96 Z" fill="#18141c"/>
+      <path d="M0 96 L0 74 L48 58 L82 76 L110 68 L110 96 Z" fill="#0d0b10"/>
+    </g>
+    <rect width="110" height="96" rx="6" fill="none" stroke="#d99b43" stroke-width="2.4"/>
+    <rect x="6" y="6" width="26" height="16" rx="4" fill="#0b0c0f" fill-opacity="0.88"/>
+    <text x="19" y="17.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#d99b43">A2</text>
+    <rect x="54" y="6" width="50" height="16" rx="4" fill="#2b2010" stroke="#d99b43" stroke-width="0.9"/>
+    <text x="79" y="17" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#d99b43">STRONG</text>
+  </g>
+
+  <!-- A3: ELIMINATED (dim) -->
+  <g transform="translate(319, 122)" opacity="0.45">
+    <g clip-path="url(#cellClip)">
+      <rect width="110" height="96" fill="#1c2028"/>
+      <rect x="14" y="22" width="82" height="54" rx="4" fill="#262b35"/>
+      <line x1="18" y1="30" x2="90" y2="68" stroke="#485060" stroke-width="2"/>
+    </g>
+    <rect width="110" height="96" rx="6" fill="none" stroke="#373e4c" stroke-width="1.2"/>
+    <rect x="6" y="6" width="26" height="16" rx="4" fill="#0b0c0f" fill-opacity="0.88"/>
+    <text x="19" y="17.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#9398a5">A3</text>
+  </g>
+
+  <!-- A4: PRIVACY (rust) -->
+  <g transform="translate(79, 228)">
+    <g clip-path="url(#cellClip)">
+      <rect width="110" height="96" fill="#1e2430"/>
+      <circle cx="55" cy="40" r="16" fill="#3a4354"/>
+      <path d="M26 96 Q30 62 55 62 Q80 62 84 96 Z" fill="#303848"/>
+    </g>
+    <rect width="110" height="96" rx="6" fill="none" stroke="#d95b5b" stroke-width="2"/>
+    <rect x="6" y="6" width="26" height="16" rx="4" fill="#0b0c0f" fill-opacity="0.88"/>
+    <text x="19" y="17.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#d95b5b">A4</text>
+    <rect x="52" y="6" width="52" height="16" rx="4" fill="#2c1416" stroke="#d95b5b" stroke-width="0.9"/>
+    <text x="78" y="17" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#d95b5b">PRIVACY</text>
+  </g>
+
+  <!-- A5: STRONG (amber) -->
+  <g transform="translate(199, 228)">
+    <g clip-path="url(#cellClip)">
+      <rect width="110" height="96" fill="url(#skyNight)"/>
+      <rect x="12" y="20" width="22" height="60" fill="#0e1420"/>
+      <rect x="78" y="16" width="24" height="64" fill="#0e1420"/>
+      <rect x="20" y="34" width="6" height="20" rx="2" fill="#5aa9e6"/>
+      <rect x="84" y="30" width="8" height="18" rx="2" fill="#d95b5b"/>
+      <rect x="0" y="72" width="110" height="24" fill="#101824"/>
+      <ellipse cx="44" cy="83" rx="14" ry="3" fill="#5aa9e6" opacity="0.55"/>
+      <ellipse cx="70" cy="86" rx="16" ry="3" fill="#d99b43" opacity="0.6"/>
+    </g>
+    <rect width="110" height="96" rx="6" fill="none" stroke="#d99b43" stroke-width="2.4"/>
+    <rect x="6" y="6" width="26" height="16" rx="4" fill="#0b0c0f" fill-opacity="0.88"/>
+    <text x="19" y="17.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#d99b43">A5</text>
+    <rect x="54" y="6" width="50" height="16" rx="4" fill="#2b2010" stroke="#d99b43" stroke-width="0.9"/>
+    <text x="79" y="17" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#d99b43">STRONG</text>
+  </g>
+
+  <!-- A6: ELIMINATED (dim) -->
+  <g transform="translate(319, 228)" opacity="0.45">
+    <g clip-path="url(#cellClip)">
+      <rect width="110" height="96" fill="#1a1f24"/>
+      <circle cx="55" cy="48" r="22" fill="#28303b"/>
+    </g>
+    <rect width="110" height="96" rx="6" fill="none" stroke="#373e4c" stroke-width="1.2"/>
+    <rect x="6" y="6" width="26" height="16" rx="4" fill="#0b0c0f" fill-opacity="0.88"/>
+    <text x="19" y="17.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#9398a5">A6</text>
+  </g>
+
+  <!-- A7: MAYBE (sky) -->
+  <g transform="translate(79, 334)">
+    <g clip-path="url(#cellClip)">
+      <rect width="110" height="96" fill="#15242b"/>
+      <path d="M0 64 Q30 50 56 62 T110 58 L110 96 L0 96 Z" fill="#1f3b4d"/>
+      <path d="M0 78 Q35 70 72 78 T110 74 L110 96 L0 96 Z" fill="#0f1e28"/>
+      <circle cx="84" cy="30" r="9" fill="#eceae4" opacity="0.8"/>
+    </g>
+    <rect width="110" height="96" rx="6" fill="none" stroke="#5aa9e6" stroke-width="2"/>
+    <rect x="6" y="6" width="26" height="16" rx="4" fill="#0b0c0f" fill-opacity="0.88"/>
+    <text x="19" y="17.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#eceae4">A7</text>
+    <rect x="58" y="6" width="46" height="16" rx="4" fill="#132638" stroke="#5aa9e6" stroke-width="0.9"/>
+    <text x="81" y="17" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#5aa9e6">MAYBE</text>
+  </g>
+
+  <!-- A8: STRONG (amber) -->
+  <g transform="translate(199, 334)">
+    <g clip-path="url(#cellClip)">
+      <rect width="110" height="96" fill="url(#woodWarm)"/>
+      <circle cx="55" cy="50" r="22" fill="#eceae4"/>
+      <circle cx="55" cy="50" r="17" fill="#6f4427"/>
+      <path d="M46 47 Q55 41 64 47 Q55 56 46 47 Z" fill="#e6d2b5" opacity="0.8"/>
+      <rect x="77" y="47" width="9" height="6" rx="3" fill="#eceae4"/>
+    </g>
+    <rect width="110" height="96" rx="6" fill="none" stroke="#d99b43" stroke-width="2.4"/>
+    <rect x="6" y="6" width="26" height="16" rx="4" fill="#0b0c0f" fill-opacity="0.88"/>
+    <text x="19" y="17.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#d99b43">A8</text>
+    <rect x="54" y="6" width="50" height="16" rx="4" fill="#2b2010" stroke="#d99b43" stroke-width="0.9"/>
+    <text x="79" y="17" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#d99b43">STRONG</text>
+  </g>
+
+  <!-- A9: ELIMINATED (dim) -->
+  <g transform="translate(319, 334)" opacity="0.45">
+    <g clip-path="url(#cellClip)">
+      <rect width="110" height="96" fill="#181c24"/>
+      <path d="M0 96 L35 45 L70 96 Z" fill="#242a36"/>
+      <path d="M45 96 L82 40 L110 96 Z" fill="#202530"/>
+    </g>
+    <rect width="110" height="96" rx="6" fill="none" stroke="#373e4c" stroke-width="1.2"/>
+    <rect x="6" y="6" width="26" height="16" rx="4" fill="#0b0c0f" fill-opacity="0.88"/>
+    <text x="19" y="17.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#9398a5">A9</text>
+  </g>
+
+  <text x="254" y="451" text-anchor="middle" class="sans" font-size="11.5" fill="#9398a5">9 candidates packed per call · structured JSON selection</text>
+
+  <!-- CENTER CONNECTOR -->
+  <rect x="484" y="236" width="84" height="24" rx="12" fill="#1a1d24" stroke="#373e4c" stroke-width="1.1"/>
+  <text x="526" y="252" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#d99b43">Stage 3 · MMR</text>
+  <line x1="486" y1="274" x2="562" y2="274" stroke="#d99b43" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- RIGHT PANEL: DARKROOM STUDIO UI MOCKUP -->
+  <rect x="572" y="82" width="520" height="384" rx="12" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
+
+  <!-- Mockup Topbar -->
+  <rect x="586" y="94" width="492" height="34" rx="8" fill="#0e1014" stroke="#252932" stroke-width="1"/>
+  <circle cx="604" cy="111" r="6" fill="none" stroke="#d99b43" stroke-width="1.6"/>
+  <circle cx="604" cy="111" r="2" fill="#d99b43"/>
+  <text x="617" y="115" class="sans" font-size="12" font-weight="700" fill="#eceae4">Photo Scorer</text>
+
+  <rect x="740" y="99" width="76" height="24" rx="6" fill="transparent"/>
+  <text x="778" y="114.5" text-anchor="middle" class="sans" font-size="11" fill="#9398a5">1 Setup</text>
+  <rect x="822" y="99" width="86" height="24" rx="6" fill="transparent"/>
+  <text x="865" y="114.5" text-anchor="middle" class="sans" font-size="11" fill="#9398a5">2 Pipeline</text>
+  <rect x="914" y="99" width="156" height="24" rx="6" fill="#1a1d24" stroke="#d99b43" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="992" y="114.5" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#d99b43">3 Review &amp; Export</text>
+
+  <!-- Filter & CTA Toolbar -->
+  <rect x="586" y="138" width="96" height="26" rx="6" fill="#1a1d24" stroke="#373e4c"/>
+  <text x="634" y="154.5" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#eceae4">Finalists 25</text>
+
+  <rect x="690" y="138" width="102" height="26" rx="6" fill="#0e1014" stroke="#252932"/>
+  <circle cx="703" cy="151" r="3" fill="#34b37e"/>
+  <text x="745" y="154.5" text-anchor="middle" class="sans" font-size="11" fill="#9398a5">Accepted 14</text>
+
+  <rect x="800" y="138" width="94" height="26" rx="6" fill="#0e1014" stroke="#252932"/>
+  <circle cx="813" cy="151" r="3" fill="#d95b5b"/>
+  <text x="851" y="154.5" text-anchor="middle" class="sans" font-size="11" fill="#9398a5">Declined 4</text>
+
+  <rect x="938" y="138" width="140" height="26" rx="6" fill="#d99b43"/>
+  <text x="1008" y="154.5" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#0b0c0f">Export Accepted</text>
+
+  <!-- 2x2 Photo Cards -->
+  <!-- Card 1: A2 ACCEPTED -->
+  <g transform="translate(586, 176)">
+    <g clip-path="url(#cardImgClip)">
+      <rect width="240" height="76" fill="url(#skyWarm)"/>
+      <circle cx="176" cy="30" r="13" fill="#f7c873"/>
+      <path d="M0 76 L0 52 L66 36 L138 56 L194 42 L240 50 L240 76 Z" fill="#18141c"/>
+      <path d="M0 76 L0 62 L96 48 L170 64 L240 56 L240 76 Z" fill="#0d0b10"/>
+    </g>
+    <rect width="240" height="116" rx="8" fill="none" stroke="#34b37e" stroke-width="1.6"/>
+    <rect x="8" y="8" width="54" height="18" rx="4" fill="#0b0c0f" fill-opacity="0.85"/>
+    <text x="35" y="20.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#eceae4">A2 · 9.4</text>
+    <rect x="164" y="8" width="68" height="18" rx="4" fill="#10291f" stroke="#34b37e" stroke-width="0.9"/>
+    <text x="198" y="20" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#34b37e">ACCEPTED</text>
+    <rect x="1" y="76" width="238" height="39" rx="0" fill="#1a1d24"/>
+    <text x="12" y="94" class="sans" font-size="12" font-weight="600" fill="#eceae4">Sunset Ridge</text>
+    <text x="12" y="109" class="mono" font-size="10" fill="#9398a5">travel · mmr #1</text>
+  </g>
+
+  <!-- Card 2: A5 PENDING (Active Selection) -->
+  <g transform="translate(838, 176)">
+    <g clip-path="url(#cardImgClip)">
+      <rect width="240" height="76" fill="url(#skyNight)"/>
+      <rect x="26" y="14" width="44" height="50" fill="#0e1420"/>
+      <rect x="172" y="10" width="48" height="54" fill="#0e1420"/>
+      <rect x="42" y="24" width="10" height="20" rx="2" fill="#5aa9e6"/>
+      <rect x="184" y="22" width="12" height="18" rx="2" fill="#d95b5b"/>
+      <rect x="0" y="58" width="240" height="18" fill="#101824"/>
+      <ellipse cx="96" cy="67" rx="28" ry="3" fill="#5aa9e6" opacity="0.55"/>
+      <ellipse cx="152" cy="69" rx="30" ry="3" fill="#d99b43" opacity="0.6"/>
+    </g>
+    <rect width="240" height="116" rx="8" fill="none" stroke="#d99b43" stroke-width="2.2"/>
+    <rect x="8" y="8" width="54" height="18" rx="4" fill="#0b0c0f" fill-opacity="0.85"/>
+    <text x="35" y="20.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#d99b43">A5 · 9.1</text>
+    <rect x="168" y="8" width="64" height="18" rx="4" fill="#2b2010" stroke="#d99b43" stroke-width="0.9"/>
+    <text x="200" y="20" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#d99b43">PENDING</text>
+    <rect x="1" y="76" width="238" height="39" fill="#1a1d24"/>
+    <text x="12" y="94" class="sans" font-size="12" font-weight="600" fill="#eceae4">Rainy Neon Alley</text>
+    <text x="12" y="109" class="mono" font-size="10" fill="#d99b43">street · selected [A / X]</text>
+  </g>
+
+  <!-- Card 3: A8 ACCEPTED -->
+  <g transform="translate(586, 302)">
+    <g clip-path="url(#cardImgClip)">
+      <rect width="240" height="76" fill="url(#woodWarm)"/>
+      <circle cx="120" cy="39" r="22" fill="#eceae4"/>
+      <circle cx="120" cy="39" r="17" fill="#6f4427"/>
+      <path d="M111 36 Q120 30 129 36 Q120 45 111 36 Z" fill="#e6d2b5" opacity="0.85"/>
+      <rect x="142" y="36" width="10" height="6" rx="3" fill="#eceae4"/>
+    </g>
+    <rect width="240" height="116" rx="8" fill="none" stroke="#34b37e" stroke-width="1.6"/>
+    <rect x="8" y="8" width="54" height="18" rx="4" fill="#0b0c0f" fill-opacity="0.85"/>
+    <text x="35" y="20.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#eceae4">A8 · 8.8</text>
+    <rect x="164" y="8" width="68" height="18" rx="4" fill="#10291f" stroke="#34b37e" stroke-width="0.9"/>
+    <text x="198" y="20" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#34b37e">ACCEPTED</text>
+    <rect x="1" y="76" width="238" height="39" fill="#1a1d24"/>
+    <text x="12" y="94" class="sans" font-size="12" font-weight="600" fill="#eceae4">Morning Pour-Over</text>
+    <text x="12" y="109" class="mono" font-size="10" fill="#9398a5">food · mmr #2</text>
+  </g>
+
+  <!-- Card 4: A1 DECLINED -->
+  <g transform="translate(838, 302)" opacity="0.82">
+    <g clip-path="url(#cardImgClip)">
+      <rect width="240" height="76" fill="url(#skyDusk)"/>
+      <path d="M40 76 L40 24 Q120 4 200 24 L200 76 Z" fill="#0d1016" stroke="#d99b43" stroke-opacity="0.4" stroke-width="1.5"/>
+      <circle cx="120" cy="36" r="11" fill="#e5ab56" opacity="0.6"/>
+    </g>
+    <rect width="240" height="116" rx="8" fill="none" stroke="#d95b5b" stroke-width="1.5"/>
+    <rect x="8" y="8" width="54" height="18" rx="4" fill="#0b0c0f" fill-opacity="0.85"/>
+    <text x="35" y="20.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#9398a5">A1 · 6.8</text>
+    <rect x="164" y="8" width="68" height="18" rx="4" fill="#2c1416" stroke="#d95b5b" stroke-width="0.9"/>
+    <text x="198" y="20" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#d95b5b">DECLINED</text>
+    <rect x="1" y="76" width="238" height="39" fill="#1a1d24"/>
+    <text x="12" y="94" class="sans" font-size="12" font-weight="600" fill="#eceae4">Backlit Corridor</text>
+    <text x="12" y="109" class="mono" font-size="10" fill="#9398a5">architecture · skipped</text>
+  </g>
+
+  <!-- Keyboard Shortcut Strip -->
+  <rect x="586" y="428" width="74" height="24" rx="5" fill="#1a1d24" stroke="#34b37e" stroke-opacity="0.5"/>
+  <text x="623" y="443.5" text-anchor="middle" class="mono" font-size="10" fill="#34b37e">[A] Accept</text>
+
+  <rect x="664" y="428" width="80" height="24" rx="5" fill="#1a1d24" stroke="#d95b5b" stroke-opacity="0.5"/>
+  <text x="704" y="443.5" text-anchor="middle" class="mono" font-size="10" fill="#d95b5b">[X] Decline</text>
+
+  <rect x="748" y="428" width="70" height="24" rx="5" fill="#1a1d24" stroke="#252932"/>
+  <text x="783" y="443.5" text-anchor="middle" class="mono" font-size="10" fill="#eceae4">[U] Reset</text>
+
+  <rect x="822" y="428" width="82" height="24" rx="5" fill="#1a1d24" stroke="#252932"/>
+  <text x="863" y="443.5" text-anchor="middle" class="mono" font-size="10" fill="#eceae4">[←/→] Step</text>
+
+  <rect x="908" y="428" width="106" height="24" rx="5" fill="#1a1d24" stroke="#252932"/>
+  <text x="961" y="443.5" text-anchor="middle" class="mono" font-size="10" fill="#eceae4">[Space] Lightbox</text>
+
+  <rect x="1018" y="428" width="60" height="24" rx="5" fill="#1a1d24" stroke="#252932"/>
+  <text x="1048" y="443.5" text-anchor="middle" class="mono" font-size="10" fill="#eceae4">[E] Edit</text>
+</svg>

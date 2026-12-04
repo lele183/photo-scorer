@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" role="img" aria-labelledby="title desc">
+  <title id="title">Photo Scorer 4-Stage Photo Curation Funnel</title>
+  <desc id="desc">Architecture flow from multi-folder ingest through CPU quality and privacy checks, CLIP and LAION aesthetic scoring, semantic deduplication, optional Vision LLM Stage 2 and Stage 3 or zero-token local finalists, into Darkroom review and safe export.</desc>
+  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1.5 1.5 L8.5 5 L1.5 8.5 z" fill="#6b7280"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1.5 1.5 L8.5 5 L1.5 8.5 z" fill="#5aa9e6"/>
+    </marker>
+    <marker id="arr-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1.5 1.5 L8.5 5 L1.5 8.5 z" fill="#34b37e"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1.5 1.5 L8.5 5 L1.5 8.5 z" fill="#d99b43"/>
+    </marker>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer Darkroom Canvas -->
+  <rect width="1120" height="520" rx="16" fill="#0b0c0f" stroke="#252932" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="28" y="20" width="32" height="32" rx="8" fill="#1a1d24" stroke="#373e4c" stroke-width="1.2"/>
+  <circle cx="44" cy="36" r="7.5" fill="none" stroke="#d99b43" stroke-width="1.8"/>
+  <circle cx="44" cy="36" r="2.2" fill="#d99b43"/>
+  <text x="72" y="34" class="sans" font-size="18" font-weight="700" fill="#eceae4">4-Stage Photo Curation Funnel</text>
+  <text x="72" y="52" class="sans" font-size="12" fill="#9398a5">Local-First Screening -&gt; Optional Vision LLM -&gt; Human-in-the-Loop Darkroom Export</text>
+
+  <rect x="898" y="22" width="194" height="28" rx="14" fill="#13151a" stroke="#252932" stroke-width="1.2"/>
+  <circle cx="914" cy="36" r="3.5" fill="#34b37e"/>
+  <text x="925" y="40" class="mono" font-size="11" font-weight="600" fill="#eceae4">LOCAL-FIRST · CONTRACT v1</text>
+
+  <line x1="28" y1="68" x2="1092" y2="68" stroke="#252932" stroke-width="1"/>
+
+  <!-- TIER 1: LOCAL SCREENING (y=86..206) -->
+  <!-- Stage 0 -->
+  <rect x="40" y="86" width="248" height="120" rx="10" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
+  <rect x="54" y="98" width="66" height="18" rx="5" fill="#1a1d24" stroke="#252932"/>
+  <text x="87" y="110.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#d99b43">STAGE 0</text>
+  <text x="54" y="135" class="sans" font-size="14" font-weight="700" fill="#eceae4">Multi-Folder Ingest</text>
+  <text x="54" y="155" class="sans" font-size="11.5" fill="#9398a5">· JPG · PNG · WebP · HEIC</text>
+  <text x="54" y="173" class="sans" font-size="11.5" fill="#9398a5">· blake2b content hash</text>
+  <text x="54" y="191" class="sans" font-size="11.5" fill="#9398a5">· Album &amp; date inference</text>
+
+  <line x1="290" y1="146" x2="305" y2="146" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+
+  <!-- Stage 1A -->
+  <rect x="308" y="86" width="248" height="120" rx="10" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
+  <rect x="322" y="98" width="94" height="18" rx="5" fill="#1a1d24" stroke="#252932"/>
+  <text x="369" y="110.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#d95b5b">STAGE 1A · CPU</text>
+  <text x="322" y="135" class="sans" font-size="14" font-weight="700" fill="#eceae4">Quality, Privacy &amp; Dedup</text>
+  <text x="322" y="155" class="sans" font-size="11.5" fill="#9398a5">· Patch sharpness &amp; exposure</text>
+  <text x="322" y="173" class="sans" font-size="11.5" fill="#9398a5">· YuNet face privacy gate</text>
+  <text x="322" y="191" class="sans" font-size="11.5" fill="#9398a5">· dHash + pHash burst dedup</text>
+
+  <line x1="558" y1="146" x2="573" y2="146" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+
+  <!-- Stage 1B -->
+  <rect x="576" y="86" width="248" height="120" rx="10" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
+  <rect x="590" y="98" width="122" height="18" rx="5" fill="#1a1d24" stroke="#252932"/>
+  <text x="651" y="110.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#5aa9e6">STAGE 1B · GPU / CPU</text>
+  <text x="590" y="135" class="sans" font-size="14" font-weight="700" fill="#eceae4">CLIP + LAION Aesthetics</text>
+  <text x="590" y="155" class="sans" font-size="11.5" fill="#9398a5">· CLIP ViT-L-14 embeddings</text>
+  <text x="590" y="173" class="sans" font-size="11.5" fill="#9398a5">· LAION Aesthetic v2 score</text>
+  <text x="590" y="191" class="sans" font-size="11.5" fill="#9398a5">· Auto CPU-only fallback</text>
+
+  <line x1="826" y1="146" x2="841" y2="146" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+
+  <!-- Stage 1C -->
+  <rect x="844" y="86" width="248" height="120" rx="10" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
+  <rect x="858" y="98" width="76" height="18" rx="5" fill="#1a1d24" stroke="#252932"/>
+  <text x="896" y="110.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#34b37e">STAGE 1C</text>
+  <text x="858" y="135" class="sans" font-size="14" font-weight="700" fill="#eceae4">SemDedup &amp; Quota Cap</text>
+  <text x="858" y="155" class="sans" font-size="11.5" fill="#9398a5">· Cosine sim &gt;= 0.87 merge</text>
+  <text x="858" y="173" class="sans" font-size="11.5" fill="#9398a5">· Per-album quota cap</text>
+  <text x="858" y="191" class="sans" font-size="11.5" fill="#9398a5">· Candidate shortlist</text>
+
+  <!-- ROUTING BUS (y=206..254) -->
+  <path d="M 968 206 L 968 229 L 656 229" fill="none" stroke="#6b7280" stroke-width="1.8"/>
+  <rect x="464" y="217" width="192" height="24" rx="12" fill="#1a1d24" stroke="#373e4c" stroke-width="1.2"/>
+  <text x="560" y="233" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#eceae4">ROUTING · 2 MODES</text>
+  <path d="M 464 229 L 18 229 L 18 444 L 36 444" fill="none" stroke="#34b37e" stroke-width="1.8" marker-end="url(#arr-sage)"/>
+  <path d="M 18 316 L 36 316" fill="none" stroke="#5aa9e6" stroke-width="1.8" marker-end="url(#arr-sky)"/>
+
+  <!-- TIER 2 LEFT: PARALLEL LANES -->
+  <!-- Lane A: Vision LLM Path -->
+  <rect x="40" y="254" width="692" height="124" rx="12" fill="#13151a" stroke="#5aa9e6" stroke-opacity="0.55" stroke-width="1.3"/>
+  <text x="56" y="275" class="mono" font-size="11" font-weight="700" fill="#5aa9e6">VISION LLM PATH · STAGES 2 &amp; 3 (ANY PROVIDER)</text>
+
+  <!-- Sub-card Stage 2 -->
+  <rect x="56" y="287" width="320" height="78" rx="8" fill="#1a1d24" stroke="#252932" stroke-width="1.1"/>
+  <text x="70" y="307" class="sans" font-size="13" font-weight="700" fill="#eceae4">Stage 2 · 3×3 Contact Sheets</text>
+  <text x="70" y="326" class="sans" font-size="11.5" fill="#9398a5">· 3×3 Set-of-Mark grid (A1–A9)</text>
+  <text x="70" y="344" class="sans" font-size="11.5" fill="#9398a5">· Batch multiple sheets per API call</text>
+  <text x="70" y="359" class="mono" font-size="10.5" fill="#5aa9e6">~90% fewer vision tokens</text>
+
+  <line x1="378" y1="326" x2="394" y2="326" stroke="#5aa9e6" stroke-width="1.8" marker-end="url(#arr-sky)"/>
+
+  <!-- Sub-card Stage 3 -->
+  <rect x="398" y="287" width="318" height="78" rx="8" fill="#1a1d24" stroke="#252932" stroke-width="1.1"/>
+  <text x="412" y="307" class="sans" font-size="13" font-weight="700" fill="#eceae4">Stage 3 · Full-Res Audit &amp; MMR</text>
+  <text x="412" y="326" class="sans" font-size="11.5" fill="#9398a5">· Sharpness, watermark &amp; face audit</text>
+  <text x="412" y="344" class="sans" font-size="11.5" fill="#9398a5">· MMR diversity ranking (λ = 0.65)</text>
+  <text x="412" y="359" class="mono" font-size="10.5" fill="#5aa9e6">Bilingual EN / ZH titles &amp; captions</text>
+
+  <!-- Lane B: Local-Only Offline Path -->
+  <rect x="40" y="394" width="692" height="98" rx="12" fill="#13151a" stroke="#34b37e" stroke-opacity="0.55" stroke-width="1.3"/>
+  <text x="56" y="416" class="mono" font-size="11" font-weight="700" fill="#34b37e">LOCAL-ONLY OFFLINE PATH · 0 API TOKENS</text>
+  <rect x="56" y="427" width="660" height="52" rx="8" fill="#1a1d24" stroke="#252932" stroke-width="1.1"/>
+  <text x="70" y="448" class="sans" font-size="13" font-weight="700" fill="#eceae4">Local MMR Finalists</text>
+  <text x="236" y="448" class="sans" font-size="11.5" fill="#9398a5">· Zero API calls ($0 cost) · CLIP semantic diversity · Album cap enforcement</text>
+  <text x="70" y="467" class="mono" font-size="11" fill="#34b37e">Promotes top diverse local candidates directly to Darkroom Review</text>
+
+  <!-- Connectors to Darkroom Box -->
+  <line x1="734" y1="316" x2="766" y2="316" stroke="#5aa9e6" stroke-width="1.8" marker-end="url(#arr-sky)"/>
+  <line x1="734" y1="444" x2="766" y2="444" stroke="#34b37e" stroke-width="1.8" marker-end="url(#arr-sage)"/>
+
+  <!-- TIER 2 RIGHT: DARKROOM REVIEW & SAFE EXPORT -->
+  <rect x="770" y="254" width="322" height="238" rx="12" fill="#13151a" stroke="#d99b43" stroke-opacity="0.7" stroke-width="1.4"/>
+  <text x="788" y="275" class="mono" font-size="11" font-weight="700" fill="#d99b43">HUMAN REVIEW &amp; SAFE EXPORT</text>
+
+  <!-- Sub-box 1: Review -->
+  <rect x="786" y="287" width="290" height="86" rx="8" fill="#1a1d24" stroke="#252932" stroke-width="1.1"/>
+  <text x="800" y="308" class="sans" font-size="13" font-weight="700" fill="#eceae4">Darkroom Web UI / Agent CLI</text>
+  <text x="800" y="328" class="mono" font-size="11" fill="#d99b43">[A] Accept · [X] Decline · [U] Reset</text>
+  <text x="800" y="346" class="sans" font-size="11.5" fill="#9398a5">· [Space] Lightbox · [E] Edit EN/ZH</text>
+  <text x="800" y="363" class="sans" font-size="11.5" fill="#9398a5">· Programmatic CLI decisions JSON</text>
+
+  <line x1="931" y1="375" x2="931" y2="391" stroke="#d99b43" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+  <!-- Sub-box 2: Export -->
+  <rect x="786" y="395" width="290" height="84" rx="8" fill="#1a1d24" stroke="#252932" stroke-width="1.1"/>
+  <text x="800" y="416" class="sans" font-size="13" font-weight="700" fill="#eceae4">Safe Output Export</text>
+  <text x="800" y="436" class="sans" font-size="11.5" fill="#9398a5">· Web JPEG (EXIF stripped) / Copy / JSON</text>
+  <text x="800" y="454" class="sans" font-size="11.5" fill="#9398a5">· Grouped by category or flat + manifest</text>
+  <text x="800" y="470" class="mono" font-size="10.5" fill="#34b37e">Input-dir write guard &amp; safe cleanup</text>
+</svg>
