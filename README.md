@@ -18,7 +18,7 @@ A standalone, local-first, **AI-Agent-friendly** web application and CLI for cur
 ## Highlights
 
 - **Local-First 4-Stage Funnel**: Scans JPG, PNG, WebP, and HEIC across multiple folders (`Stage 0`), filters blurry/overexposed shots, privacy-sensitive front faces via YuNet, and burst duplicates (`Stage 1A`), scores aesthetics and prompt fit with CLIP ViT-L-14 + LAION Aesthetic v2 (`Stage 1B` with automatic CPU fallback), and removes semantic near-duplicates before enforcing per-album caps (`Stage 1C`).
-- **~90% Lower Vision Token Cost**: Packs 9 candidates into numbered `1152×1152` 3×3 Set-of-Mark contact sheets (`A1`–`A9`) for fast Stage 2 Vision LLM screening before full-resolution Stage 3 audit and bilingual captioning.
+- **98.96% Fewer Vision Tokens End-to-End**: Local Stage 1 removes `97.5%` of photos before any API call; Stage 2 packs 9 candidates per `1152×1152` 3×3 Set-of-Mark contact sheet (`87.0%` token reduction vs single-image grading), lowering total usage to **8.60 tokens per source photo** on a 54,257-photo library (`4.69` scoring-only).
 - **Zero-Token Offline Mode (`local_only`)**: Runs Stages `0` + `1` + MMR diversity ranking completely offline with zero external API calls.
 - **Universal Vision API Support**: Supports `openai_compatible`, `openai_responses`, `anthropic`, `gemini`, `ollama`, and `local_only`.
 - **Responsive Darkroom Studio**: Review finalists in a keyboard-driven grid & lightbox (`A` Accept, `X` Decline, `Space` Lightbox, `E` Edit EN/ZH metadata) with real-time SSE pipeline progress.
@@ -31,6 +31,38 @@ A standalone, local-first, **AI-Agent-friendly** web application and CLI for cur
 <p align="center">
   <img src="docs/images/contact-sheet-darkroom.svg" alt="Stage 2 3x3 Set-of-Mark Contact Sheet and Darkroom Review Studio" width="100%">
 </p>
+
+---
+
+## Benchmarks & Hardware Requirements
+
+Measured on a **54,257-Photo Real Library (`80.20 GB`, 3 categories: `51,147` JPG + `2,211` PNG + `899` HEIC)** using default settings (`cpu_workers=12`, `gpu_batch_size=64` fp16, `stage2_workers=2`, `stage3_workers=4`, Windows `BelowNormal` CPU priority) on an **Intel Core i7-12700K + 48 GB RAM + NVIDIA RTX 4070 (12 GB VRAM)**:
+
+<p align="center">
+  <img src="docs/images/benchmark-metrics.svg" alt="Real-World Benchmark: 54,257 Photos, Token Cost, Speed, and Hardware Requirements" width="100%">
+</p>
+
+### Token Usage & Funnel Summary (54,257 Source Photos)
+
+| Stage / Mode | Volume | Calls / Model Tier | Tokens / Item | Amortized / Source Photo |
+|---|---|---|---|---|
+| `Stage 0 + 1` (Local Ingest, Privacy, CLIP/LAION, SemDedup) | `54,257` → `1,354` (`97.5%` filtered locally) | `0` API calls | `0` | `0` |
+| `Stage 2` (3×3 Set-of-Mark Contact Sheets) | `1,354` candidates → `163` sheets → `117` | `42` calls (`Fast Vision LLM`) | `116.7` / photo (`969.7` / sheet, `-87.0%` vs 1-by-1) | `2.91` |
+| `Stage 3A` (Full-Res Audit, `1024px`) | `117` audited → `108` passed → `40` MMR finalists | `117` calls (`Fast Vision LLM`) | `825.7` / photo (`684.7` in + `141.0` out) | `1.78` |
+| `Stage 3C` (Bilingual EN/ZH Captions, `1024px`) | `40` finalists (`35` human accepted) | `40` calls (`High-Detail Vision LLM`) | `5,294.9` / photo (`~850–1,000` with `Fast Vision LLM`) | `3.90` |
+| **Total · Full 4-Stage (0–3)** | **`54,257` → `40` finalists** | **`199` calls (`466,459` tokens)** | **—** | **`8.60` (`-98.96%` vs direct VLM)** |
+| **Total · Scoring Only (Captions Off)** | **`54,257` → `40` finalists** | **`159` calls (`254,661` tokens)** | **—** | **`4.69` (`-99.43%` vs direct VLM)** |
+| **`local_only` Mode (Stages 0 + 1)** | **`54,257` → local MMR finalists** | **`0` API calls** | **`0`** | **`0`** |
+
+- **Measured End-to-End Speed (54,257 photos)**: **`62.9 min`** (`14.38 img/s`, ~`1.16 min / 1,000 photos`) in `local_only` mode; **`73.2 min`** (`12.36 img/s`, ~`1.35 min / 1,000 photos`) with the full 4-stage VLM pipeline.
+
+### Hardware Requirements by Mode
+
+| Mode | Stack | GPU / VRAM | System RAM | Notes |
+|---|---|---|---|---|
+| **CPU Lightweight** | NR-IQA + YuNet + optional VLM (no `torch`) | None required (iGPU OK) | **Min `4 GB`** · Rec `8 GB+` | `12`-worker YuNet uses `~534 MB` RSS |
+| **GPU Full Aesthetics (Recommended)** | CLIP `ViT-L-14` + LAION v2 (`fp16`) | **Min `4 GB` CUDA** (`batch=16–32`) · **Rec `6–8 GB+`** (`batch=64`) | **Min `8 GB`** · Rec `16 GB+` | Peak `2.68 GB` VRAM (`batch=64`), `3.85 GB` process RSS |
+| **CPU Full Aesthetics** | PyTorch CPU CLIP `ViT-L-14` + LAION v2 | None required | **Min `8 GB`** · Rec `16 GB` | Automatic GPU fallback; best for `< 1,000`-photo libraries |
 
 ---
 

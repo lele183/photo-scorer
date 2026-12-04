@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" role="img" aria-labelledby="title desc">
+  <title id="title">Photo Scorer Real-World Benchmark (54,257-Photo Library, 80.2 GB)</title>
+  <desc id="desc">Real-world funnel reduction, per-photo token usage, stage runtime throughput, and minimum/recommended GPU VRAM and RAM requirements measured on a 54,257-photo (80.20 GB) library.</desc>
+  <defs>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer Darkroom Canvas -->
+  <rect width="1120" height="740" rx="16" fill="#0b0c0f" stroke="#252932" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="28" y="18" width="32" height="32" rx="8" fill="#1a1d24" stroke="#373e4c" stroke-width="1.2"/>
+  <rect x="35" y="34" width="4" height="10" rx="1" fill="#5aa9e6"/>
+  <rect x="42" y="27" width="4" height="17" rx="1" fill="#d99b43"/>
+  <rect x="49" y="30" width="4" height="14" rx="1" fill="#34b37e"/>
+  <text x="72" y="32" class="sans" font-size="18" font-weight="700" fill="#eceae4">Real-World Benchmark · 54,257-Photo Library (80.2 GB)</text>
+  <text x="72" y="50" class="sans" font-size="11.5" fill="#9398a5">Test Rig: i7-12700K (12 workers) · 48 GB RAM · RTX 4070 (12 GB, batch=64, fp16) · BelowNormal CPU guard</text>
+
+  <rect x="886" y="20" width="206" height="28" rx="14" fill="#13151a" stroke="#252932" stroke-width="1.2"/>
+  <circle cx="902" cy="34" r="3.5" fill="#d99b43"/>
+  <text x="914" y="38" class="mono" font-size="11" font-weight="700" fill="#eceae4">54,257 -&gt; 40 FINALISTS</text>
+
+  <line x1="28" y1="66" x2="1092" y2="66" stroke="#252932" stroke-width="1"/>
+
+  <!-- ROW 1: 4 KPI CARDS (y=82..164) -->
+  <rect x="28" y="82" width="254" height="82" rx="10" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
+  <text x="44" y="103" class="mono" font-size="10.5" font-weight="700" fill="#5aa9e6">TOKENS / SOURCE PHOTO</text>
+  <text x="44" y="133" class="mono" font-size="24" font-weight="700" fill="#eceae4">8.60 tok</text>
+  <text x="44" y="153" class="sans" font-size="11" fill="#9398a5">4.69 scoring-only · 0 in local_only</text>
+
+  <rect x="298" y="82" width="254" height="82" rx="10" fill="#13151a" stroke="#34b37e" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="314" y="103" class="mono" font-size="10.5" font-weight="700" fill="#34b37e">SAVED VS DIRECT VLM</text>
+  <text x="314" y="133" class="mono" font-size="24" font-weight="700" fill="#34b37e">98.96%</text>
+  <text x="314" y="153" class="sans" font-size="11" fill="#9398a5">466.5K vs 44.80M single-img tokens</text>
+
+  <rect x="568" y="82" width="254" height="82" rx="10" fill="#13151a" stroke="#d99b43" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="584" y="103" class="mono" font-size="10.5" font-weight="700" fill="#d99b43">END-TO-END SPEED</text>
+  <text x="584" y="133" class="mono" font-size="24" font-weight="700" fill="#eceae4">12.36 img/s</text>
+  <text x="584" y="153" class="sans" font-size="11" fill="#9398a5">73.2m full · 62.9m local_only (14.4/s)</text>
+
+  <rect x="838" y="82" width="254" height="82" rx="10" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
+  <text x="854" y="103" class="mono" font-size="10.5" font-weight="700" fill="#9398a5">PEAK GPU VRAM (FP16)</text>
+  <text x="854" y="133" class="mono" font-size="24" font-weight="700" fill="#eceae4">2.68 GB</text>
+  <text x="854" y="153" class="sans" font-size="11" fill="#9398a5">batch=64 · Min 4 GB CUDA (batch=16)</text>
+
+  <!-- ROW 2 LEFT: FUNNEL REDUCTION & PER-PHOTO TOKENS (x=28..552, y=180..456) -->
+  <rect x="28" y="180" width="524" height="276" rx="12" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
+  <text x="46" y="205" class="sans" font-size="13.5" font-weight="700" fill="#eceae4">Funnel Reduction &amp; Per-Photo Token Cost</text>
+  <text x="536" y="205" text-anchor="end" class="mono" font-size="10.5" fill="#9398a5">3 categories · 199 API calls</text>
+
+  <!-- Funnel Bars (track x=118..288 w=170, labels x=298..536) -->
+  <text x="46" y="232" class="mono" font-size="11" fill="#eceae4">Stage 0</text>
+  <rect x="118" y="222" width="170" height="12" rx="4" fill="#1a1d24" stroke="#252932"/>
+  <rect x="118" y="222" width="170" height="12" rx="4" fill="#9398a5"/>
+  <text x="298" y="232" class="mono" font-size="10.5" fill="#eceae4">54,257</text>
+  <text x="348" y="232" class="sans" font-size="10.5" fill="#9398a5">100% · 80.2 GB (JPG/PNG/HEIC)</text>
+
+  <text x="46" y="254" class="mono" font-size="11" fill="#eceae4">Stage 1A</text>
+  <rect x="118" y="244" width="170" height="12" rx="4" fill="#1a1d24" stroke="#252932"/>
+  <rect x="118" y="244" width="155" height="12" rx="4" fill="#d95b5b"/>
+  <text x="298" y="254" class="mono" font-size="10.5" fill="#eceae4">49,626</text>
+  <text x="348" y="254" class="sans" font-size="10.5" fill="#9398a5">91.5% (-4,631 blur/face/dup)</text>
+
+  <text x="46" y="276" class="mono" font-size="11" fill="#eceae4">Stage 1B+C</text>
+  <rect x="118" y="266" width="170" height="12" rx="4" fill="#1a1d24" stroke="#252932"/>
+  <rect x="118" y="266" width="9" height="12" rx="3" fill="#5aa9e6"/>
+  <text x="298" y="276" class="mono" font-size="10.5" fill="#eceae4">1,354</text>
+  <text x="348" y="276" class="sans" font-size="10.5" fill="#9398a5">2.5%</text>
+  <rect x="422" y="264" width="114" height="16" rx="4" fill="#10291f" stroke="#34b37e" stroke-width="0.9"/>
+  <text x="479" y="275.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#34b37e">97.5% local filter</text>
+
+  <text x="46" y="298" class="mono" font-size="11" fill="#eceae4">Stage 2</text>
+  <rect x="118" y="288" width="170" height="12" rx="4" fill="#1a1d24" stroke="#252932"/>
+  <rect x="118" y="288" width="5" height="12" rx="2.5" fill="#5aa9e6"/>
+  <text x="298" y="298" class="mono" font-size="10.5" fill="#eceae4">117</text>
+  <text x="348" y="298" class="sans" font-size="10.5" fill="#9398a5">0.22% (163 sheets / 42 calls)</text>
+
+  <text x="46" y="320" class="mono" font-size="11" fill="#eceae4">Stage 3B</text>
+  <rect x="118" y="310" width="170" height="12" rx="4" fill="#1a1d24" stroke="#252932"/>
+  <rect x="118" y="310" width="4" height="12" rx="2" fill="#d99b43"/>
+  <text x="298" y="320" class="mono" font-size="10.5" fill="#d99b43">40</text>
+  <text x="348" y="320" class="sans" font-size="10.5" fill="#9398a5">finalists (35 human accepted)</text>
+
+  <line x1="44" y1="336" x2="536" y2="336" stroke="#252932" stroke-width="1"/>
+
+  <!-- 3 Token Tiles -->
+  <rect x="44" y="346" width="156" height="84" rx="8" fill="#1a1d24" stroke="#252932"/>
+  <text x="55" y="365" class="mono" font-size="10" font-weight="700" fill="#5aa9e6">STAGE 2 · 3×3 SHEET</text>
+  <text x="55" y="388" class="mono" font-size="15" font-weight="700" fill="#eceae4">116.7 tok/img</text>
+  <text x="55" y="406" class="sans" font-size="10" fill="#9398a5">969.7/sheet · R1 107.6</text>
+  <text x="55" y="421" class="mono" font-size="10" fill="#34b37e">-87.0% vs single-img</text>
+
+  <rect x="212" y="346" width="156" height="84" rx="8" fill="#1a1d24" stroke="#252932"/>
+  <text x="223" y="365" class="mono" font-size="10" font-weight="700" fill="#5aa9e6">STAGE 3A · AUDIT</text>
+  <text x="223" y="388" class="mono" font-size="15" font-weight="700" fill="#eceae4">825.7 tok/img</text>
+  <text x="223" y="406" class="sans" font-size="10" fill="#9398a5">117 · Fast Vision LLM</text>
+  <text x="223" y="421" class="mono" font-size="10" fill="#9398a5">684.7 in + 141.0 out</text>
+
+  <rect x="380" y="346" width="156" height="84" rx="8" fill="#1a1d24" stroke="#252932"/>
+  <text x="391" y="365" class="mono" font-size="10" font-weight="700" fill="#d99b43">STAGE 3C · CAPTIONS</text>
+  <text x="391" y="388" class="mono" font-size="15" font-weight="700" fill="#eceae4">5,294 tok/img</text>
+  <text x="391" y="406" class="sans" font-size="10" fill="#9398a5">40 · High-Detail LLM*</text>
+  <text x="391" y="421" class="mono" font-size="10" fill="#9398a5">EN/ZH titles &amp; captions</text>
+
+  <text x="46" y="446" class="sans" font-size="10" fill="#9398a5">*Fast Vision LLM captions ~850–1,000 tok/img; disable captions -&gt; 4.69 tok/source photo.</text>
+
+  <!-- ROW 2 RIGHT: STAGE RUNTIME & THROUGHPUT (x=568..1092, y=180..456) -->
+  <rect x="568" y="180" width="524" height="276" rx="12" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
+  <text x="586" y="205" class="sans" font-size="13.5" font-weight="700" fill="#eceae4">Per-Stage Runtime &amp; Throughput (Default Settings)</text>
+  <text x="1076" y="205" text-anchor="end" class="mono" font-size="10.5" fill="#9398a5">scale max = 35m 23s</text>
+
+  <!-- Track x=654..834 w=180, labels x=844..1076 -->
+  <text x="586" y="233" class="mono" font-size="11" fill="#eceae4">Stage 0</text>
+  <rect x="654" y="222" width="180" height="13" rx="4" fill="#1a1d24" stroke="#252932"/>
+  <rect x="654" y="222" width="45" height="13" rx="4" fill="#d99b43"/>
+  <text x="844" y="233" class="mono" font-size="10.5" fill="#eceae4">8m 52s</text>
+  <text x="902" y="233" class="sans" font-size="10.5" fill="#9398a5">102.0 img/s (154 MB/s)</text>
+
+  <text x="586" y="259" class="mono" font-size="11" fill="#eceae4">Stage 1A</text>
+  <rect x="654" y="248" width="180" height="13" rx="4" fill="#1a1d24" stroke="#252932"/>
+  <rect x="654" y="248" width="180" height="13" rx="4" fill="#d95b5b"/>
+  <text x="844" y="259" class="mono" font-size="10.5" fill="#eceae4">35m 23s</text>
+  <text x="902" y="259" class="sans" font-size="10.5" fill="#9398a5">25.56 img/s (12 workers)</text>
+
+  <text x="586" y="285" class="mono" font-size="11" fill="#eceae4">Stage 1B</text>
+  <rect x="654" y="274" width="180" height="13" rx="4" fill="#1a1d24" stroke="#252932"/>
+  <rect x="654" y="274" width="90" height="13" rx="4" fill="#5aa9e6"/>
+  <text x="844" y="285" class="mono" font-size="10.5" fill="#eceae4">17m 45s</text>
+  <text x="902" y="285" class="sans" font-size="10.5" fill="#9398a5">46.60 img/s (batch=64)</text>
+
+  <text x="586" y="311" class="mono" font-size="11" fill="#eceae4">Stage 1C</text>
+  <rect x="654" y="300" width="180" height="13" rx="4" fill="#1a1d24" stroke="#252932"/>
+  <rect x="654" y="300" width="7" height="13" rx="3" fill="#34b37e"/>
+  <text x="844" y="311" class="mono" font-size="10.5" fill="#eceae4">~53s</text>
+  <text x="902" y="311" class="sans" font-size="10.5" fill="#9398a5">SemDedup + quota cap</text>
+
+  <text x="586" y="337" class="mono" font-size="11" fill="#eceae4">Stage 2</text>
+  <rect x="654" y="326" width="180" height="13" rx="4" fill="#1a1d24" stroke="#252932"/>
+  <rect x="654" y="326" width="38" height="13" rx="4" fill="#5aa9e6"/>
+  <text x="844" y="337" class="mono" font-size="10.5" fill="#eceae4">7m 23s</text>
+  <text x="902" y="337" class="sans" font-size="10.5" fill="#9398a5">22.1 sheets/min (2 workers)</text>
+
+  <text x="586" y="363" class="mono" font-size="11" fill="#eceae4">Stage 3</text>
+  <rect x="654" y="352" width="180" height="13" rx="4" fill="#1a1d24" stroke="#252932"/>
+  <rect x="654" y="352" width="15" height="13" rx="4" fill="#d99b43"/>
+  <text x="844" y="363" class="mono" font-size="10.5" fill="#eceae4">2m 55s</text>
+  <text x="902" y="363" class="sans" font-size="10.5" fill="#9398a5">117 audit + 40 cap (4 workers)</text>
+
+  <line x1="584" y1="382" x2="1076" y2="382" stroke="#252932" stroke-width="1"/>
+
+  <!-- Bottom 2 Runtime Summary Pills -->
+  <rect x="584" y="394" width="240" height="50" rx="8" fill="#10241d" stroke="#34b37e" stroke-opacity="0.6"/>
+  <text x="598" y="414" class="mono" font-size="10.5" font-weight="700" fill="#34b37e">LOCAL-ONLY (STAGES 0 + 1)</text>
+  <text x="598" y="433" class="sans" font-size="11" font-weight="600" fill="#eceae4">62.9 min · 14.38 img/s (1.16m/1k)</text>
+
+  <rect x="836" y="394" width="240" height="50" rx="8" fill="#211b12" stroke="#d99b43" stroke-opacity="0.7"/>
+  <text x="850" y="414" class="mono" font-size="10.5" font-weight="700" fill="#d99b43">FULL 4-STAGE (STAGES 0 – 3)</text>
+  <text x="850" y="433" class="sans" font-size="11" font-weight="600" fill="#eceae4">73.2 min · 12.36 img/s (1.35m/1k)</text>
+
+  <!-- ROW 3: HARDWARE REQUIREMENTS & FOOTPRINT (x=28..1092, y=474..714) -->
+  <rect x="28" y="474" width="1064" height="240" rx="12" fill="#13151a" stroke="#373e4c" stroke-width="1.2"/>
+  <text x="46" y="499" class="sans" font-size="13.5" font-weight="700" fill="#eceae4">Hardware Requirements &amp; Measured VRAM / RAM Footprint</text>
+  <text x="1076" y="499" text-anchor="end" class="mono" font-size="10.5" fill="#9398a5">Windows + Python 3.12 + PyTorch CUDA</text>
+
+  <rect x="44" y="514" width="232" height="184" rx="10" fill="#1a1d24" stroke="#34b37e" stroke-opacity="0.55" stroke-width="1.2"/>
+  <rect x="58" y="527" width="112" height="18" rx="4" fill="#10291f" stroke="#34b37e" stroke-width="0.9"/>
+  <text x="114" y="539.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#34b37e">CPU LIGHTWEIGHT</text>
+  <text x="58" y="564" class="sans" font-size="13" font-weight="700" fill="#eceae4">NR-IQA + YuNet + VLM</text>
+  <text x="58" y="582" class="sans" font-size="11" fill="#9398a5">No torch / open_clip required</text>
+  <line x1="58" y1="594" x2="262" y2="594" stroke="#252932"/>
+  <text x="58" y="613" class="sans" font-size="11.5" fill="#eceae4">GPU: <tspan fill="#34b37e" font-weight="600">None (iGPU OK)</tspan></text>
+  <text x="58" y="633" class="sans" font-size="11.5" fill="#eceae4">RAM: <tspan font-weight="600">Min 4 GB</tspan> · Rec 8 GB+</text>
+  <text x="58" y="655" class="mono" font-size="10" fill="#9398a5">12w YuNet RSS: ~534 MB</text>
+  <text x="58" y="672" class="mono" font-size="10" fill="#9398a5">Best for: low-spec laptops</text>
+
+  <rect x="288" y="514" width="232" height="184" rx="10" fill="#1a1d24" stroke="#d99b43" stroke-opacity="0.8" stroke-width="1.4"/>
+  <rect x="302" y="527" width="144" height="18" rx="4" fill="#2b2010" stroke="#d99b43" stroke-width="0.9"/>
+  <text x="374" y="539.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#d99b43">GPU AESTHETICS (REC.)</text>
+  <text x="302" y="564" class="sans" font-size="13" font-weight="700" fill="#eceae4">CLIP ViT-L-14 + LAION v2</text>
+  <text x="302" y="582" class="sans" font-size="11" fill="#9398a5">CUDA fp16 autocast scoring</text>
+  <line x1="302" y1="594" x2="506" y2="594" stroke="#252932"/>
+  <text x="302" y="613" class="sans" font-size="11.5" fill="#eceae4">VRAM: <tspan fill="#d99b43" font-weight="700">Min 4 GB</tspan> (batch=16)</text>
+  <text x="302" y="633" class="sans" font-size="11.5" fill="#eceae4">Rec: <tspan fill="#34b37e" font-weight="600">6–8 GB+ VRAM</tspan> (batch=64)</text>
+  <text x="302" y="653" class="sans" font-size="11.5" fill="#eceae4">RAM: <tspan font-weight="600">Min 8 GB</tspan> · Rec 16 GB+</text>
+  <text x="302" y="675" class="mono" font-size="10" fill="#9398a5">50k+ libs run smoothly w/ 4w</text>
+
+  <rect x="532" y="514" width="232" height="184" rx="10" fill="#1a1d24" stroke="#5aa9e6" stroke-opacity="0.55" stroke-width="1.2"/>
+  <rect x="546" y="527" width="124" height="18" rx="4" fill="#132638" stroke="#5aa9e6" stroke-width="0.9"/>
+  <text x="608" y="539.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#5aa9e6">CPU FULL AESTHETICS</text>
+  <text x="546" y="564" class="sans" font-size="13" font-weight="700" fill="#eceae4">PyTorch CPU CLIP + LAION</text>
+  <text x="546" y="582" class="sans" font-size="11" fill="#9398a5">Automatic fallback without GPU</text>
+  <line x1="546" y1="594" x2="750" y2="594" stroke="#252932"/>
+  <text x="546" y="613" class="sans" font-size="11.5" fill="#eceae4">GPU: <tspan fill="#5aa9e6" font-weight="600">None required</tspan></text>
+  <text x="546" y="633" class="sans" font-size="11.5" fill="#eceae4">RAM: <tspan font-weight="600">Min 8 GB</tspan> · Rec 16 GB</text>
+  <text x="546" y="655" class="mono" font-size="10" fill="#9398a5">Suggested for &lt; 1,000 photos</text>
+  <text x="546" y="672" class="mono" font-size="10" fill="#9398a5">Zero API or GPU dependency</text>
+
+  <!-- Measured VRAM / Disk Footprint Panel -->
+  <rect x="778" y="514" width="298" height="184" rx="10" fill="#0e1014" stroke="#252932" stroke-width="1.1"/>
+  <text x="794" y="535" class="mono" font-size="10.5" font-weight="700" fill="#eceae4">MEASURED CLIP + LAION VRAM</text>
+
+  <text x="794" y="559" class="sans" font-size="10.5" fill="#9398a5">Idle (fp16)</text>
+  <rect x="888" y="550" width="116" height="10" rx="3" fill="#1a1d24"/>
+  <rect x="888" y="550" width="49" height="10" rx="3" fill="#34b37e"/>
+  <text x="1012" y="559" class="mono" font-size="10" fill="#eceae4">1.69 GB</text>
+
+  <text x="794" y="580" class="sans" font-size="10.5" fill="#9398a5">Batch = 16</text>
+  <rect x="888" y="571" width="116" height="10" rx="3" fill="#1a1d24"/>
+  <rect x="888" y="571" width="66" height="10" rx="3" fill="#5aa9e6"/>
+  <text x="1012" y="580" class="mono" font-size="10" fill="#eceae4">2.27 GB</text>
+
+  <text x="794" y="601" class="sans" font-size="10.5" fill="#9398a5">Batch = 64</text>
+  <rect x="888" y="592" width="116" height="10" rx="3" fill="#1a1d24"/>
+  <rect x="888" y="592" width="78" height="10" rx="3" fill="#d99b43"/>
+  <text x="1012" y="601" class="mono" font-size="10" fill="#d99b43">2.68 GB</text>
+
+  <text x="794" y="622" class="sans" font-size="10.5" fill="#9398a5">FP32 Peak</text>
+  <rect x="888" y="613" width="116" height="10" rx="3" fill="#1a1d24"/>
+  <rect x="888" y="613" width="90" height="10" rx="3" fill="#d95b5b"/>
+  <text x="1012" y="622" class="mono" font-size="10" fill="#eceae4">3.12 GB</text>
+
+  <line x1="794" y1="636" x2="1062" y2="636" stroke="#252932"/>
+  <text x="794" y="654" class="mono" font-size="10" fill="#9398a5">Peak Process RSS: 3.85 GB (54k lib)</text>
+  <text x="794" y="670" class="mono" font-size="10" fill="#9398a5">Weights: YuNet 0.22MB · LAION 3.54MB</text>
+  <text x="794" y="686" class="mono" font-size="10" fill="#9398a5">CLIP ~1 GB · 54k SQLite DB ~111 MB</text>
+</svg>
