@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photo Scorer — Darkroom Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313151A'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23D99B43' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23D99B43'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Darkroom Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="12" cy="12" r="4" stroke="#D99B43" stroke-width="1.7"/>
+            <circle cx="17.5" cy="8" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Photo Scorer</span>
+          <span class="brand-sub" data-i18n="brandSub">Darkroom Curation Studio</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary Workspace">
+        <button class="nav-tab active" data-tab="setup" id="tabBtnSetup">
+          <span class="tab-step mono">1</span>
+          <span data-i18n="navSetup">Setup & Sources</span>
+        </button>
+        <button class="nav-tab" data-tab="pipeline" id="tabBtnPipeline">
+          <span class="tab-step mono">2</span>
+          <span data-i18n="navPipeline">Pipeline Progress</span>
+          <span class="nav-dot hidden" id="pipelineLiveDot"></span>
+        </button>
+        <button class="nav-tab" data-tab="review" id="tabBtnReview">
+          <span class="tab-step mono">3</span>
+          <span data-i18n="navReview">Review & Export</span>
+          <span class="nav-badge mono" id="navReviewBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="env-chip mono" id="envStatusBtn" title="Environment Diagnostics">Checking runtime...</button>
+        <button class="btn-ghost btn-sm mono" id="langToggleBtn" type="button">中文 / EN</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: SETUP WORKBENCH -->
+    <main class="view-container active" id="viewSetup">
+      <div class="workspace-grid">
+        <!-- Left Main Configuration Column -->
+        <div class="workspace-main">
+          <!-- 1. Photo Source Folders -->
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 data-i18n="sourcesTitle">Photo Source Folders</h2>
+                <p class="panel-desc" data-i18n="sourcesDesc">Add one or more directories containing JPG, PNG, WebP, or HEIC photographs. Subfolders become album names automatically.</p>
+              </div>
+              <div class="action-row">
+                <button class="btn" type="button" id="btnBrowseSources" data-i18n="btnBrowseMulti">+ Browse Folders</button>
+                <button class="btn-ghost" type="button" id="btnPickSourceOS" data-i18n="btnOsPicker">OS Picker</button>
+                <button class="btn-ghost" type="button" id="btnPastePaths" data-i18n="btnPastePaths">Paste Paths</button>
+              </div>
+            </div>
+
+            <div class="source-list" id="sourceList"></div>
+          </section>
+
+          <!-- 2. Vision API Configuration -->
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 data-i18n="apiTitle">Vision LLM API & Scoring Mode</h2>
+                <p class="panel-desc" data-i18n="apiDesc">Connect any OpenAI-compatible, Responses, Anthropic, Gemini, or local Ollama endpoint — or run completely offline with Local-Only mode.</p>
+              </div>
+              <button class="btn" type="button" id="btnTestApi" data-i18n="btnTestApi">Test Connection</button>
+            </div>
+
+            <div class="preset-bar" id="apiPresetBar">
+              <span class="preset-label" data-i18n="quickPresets">Presets:</span>
+              <button type="button" class="pill-chip" data-preset="local_only" data-i18n="presetLocalOnly">Local-Only (0 Tokens)</button>
+              <button type="button" class="pill-chip" data-preset="openai">OpenAI</button>
+              <button type="button" class="pill-chip" data-preset="deepseek">DeepSeek</button>
+              <button type="button" class="pill-chip" data-preset="anthropic">Claude</button>
+              <button type="button" class="pill-chip" data-preset="gemini">Gemini</button>
+              <button type="button" class="pill-chip" data-preset="ollama">Ollama Local</button>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="apiFormat" data-i18n="lblApiFormat">API Format</label>
+                <select id="apiFormat">
+                  <option value="openai_compatible">OpenAI-Compatible (/chat/completions)</option>
+                  <option value="openai_responses">OpenAI Responses API (/responses)</option>
+                  <option value="anthropic">Anthropic Claude (/messages)</option>
+                  <option value="gemini">Google Gemini (generateContent)</option>
+                  <option value="ollama">Ollama Local Vision (/api/chat)</option>
+                  <option value="local_only">Local-Only Offline (CPU + CLIP/LAION + MMR)</option>
+                </select>
+              </div>
+              <div class="field api-remote-field">
+                <label for="apiBaseUrl" data-i18n="lblBaseUrl">Base URL</label>
+                <input id="apiBaseUrl" class="mono" type="text" placeholder="https://api.openai.com/v1" />
+              </div>
+            </div>
+
+            <div class="form-grid-3 api-remote-field">
+              <div class="field">
+                <label for="apiKey" class="label-row">
+                  <span data-i18n="lblApiKey">API Key</span>
+                  <span class="saved-key-badge mono hidden" id="savedKeyBadge"></span>
+                </label>
+                <div class="input-with-btn">
+                  <input id="apiKey" class="mono" type="password" autocomplete="off" placeholder="Enter key or leave blank to keep saved" />
+                  <button type="button" class="btn-ghost btn-xs hidden" id="btnClearApiKey" data-i18n="btnClear">Clear</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="stage2Model" data-i18n="lblStage2Model">Stage 2 Contact-Sheet Model</label>
+                <input id="stage2Model" class="mono" type="text" placeholder="gpt-4o-mini" />
+              </div>
+              <div class="field">
+                <label for="stage3Model" data-i18n="lblStage3Model">Stage 3 Audit & Caption Model</label>
+                <input id="stage3Model" class="mono" type="text" placeholder="gpt-4o-mini" />
+              </div>
+            </div>
+
+            <div class="form-grid-2 api-remote-field">
+              <div class="field">
+                <label for="maxImagesPerReq" data-i18n="lblMaxImages">Sheets Per Vision Call (1–8)</label>
+                <input id="maxImagesPerReq" type="number" min="1" max="8" value="4" />
+              </div>
+              <div class="field">
+                <label for="extraHeadersJson" data-i18n="lblExtraHeaders">Optional Custom Headers (JSON)</label>
+                <input id="extraHeadersJson" class="mono" type="text" placeholder="{}" />
+              </div>
+            </div>
+
+            <div class="api-test-banner hidden" id="apiTestBanner"></div>
+          </section>
+
+          <!-- 3. Output Destination & Export Settings -->
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 data-i18n="outputTitle">Output Location & Export Rules</h2>
+                <p class="panel-desc" data-i18n="outputDesc">Choose a dedicated folder outside your source photo directories where Accepted photos and manifest.json will be written.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="exportOutputDir" data-i18n="lblOutputDir">Output Folder Path</label>
+              <div class="input-with-btn">
+                <input id="exportOutputDir" class="mono" type="text" placeholder="./data/exports" />
+                <button class="btn" type="button" id="btnBrowseOutput" data-i18n="btnBrowse">Browse</button>
+                <button class="btn-ghost" type="button" id="btnPickOutputOS" data-i18n="btnOsPicker">OS Picker</button>
+              </div>
+            </div>
+
+            <div class="form-grid-4">
+              <div class="field">
+                <label for="exportMode" data-i18n="lblExportMode">Export Format</label>
+                <select id="exportMode">
+                  <option value="jpeg" data-i18n="optModeJpeg">Processed Web JPEGs (EXIF stripped)</option>
+                  <option value="copy" data-i18n="optModeCopy">Copy Original Files (Lossless)</option>
+                  <option value="manifest" data-i18n="optModeManifest">JSON Manifest Only</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exportLayout" data-i18n="lblExportLayout">Directory Layout</label>
+                <select id="exportLayout">
+                  <option value="by_category" data-i18n="optLayoutCat">Group by Category</option>
+                  <option value="flat" data-i18n="optLayoutFlat">Single Flat Folder</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exportMaxEdge" data-i18n="lblMaxEdge">JPEG Max Edge (px)</label>
+                <input id="exportMaxEdge" type="number" min="400" max="8000" value="2000" />
+              </div>
+              <div class="field">
+                <label for="exportQuality" data-i18n="lblQuality">JPEG Quality</label>
+                <input id="exportQuality" type="number" min="50" max="100" value="88" />
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="exportCleanStale" />
+              <span data-i18n="lblCleanStale">Safely remove previously exported photos from earlier runs when re-exporting (never touches unrelated files)</span>
+            </label>
+          </section>
+
+          <!-- 4. Advanced Pipeline Options -->
+          <details class="panel accordion-panel">
+            <summary class="accordion-summary">
+              <span data-i18n="advTitle">Advanced Thresholds & Sampling Options</span>
+              <span class="muted-text mono" id="advSummaryTag">min_edge=500 · mmr=0.65</span>
+            </summary>
+            <div class="accordion-body">
+              <div class="form-grid-4">
+                <div class="field">
+                  <label for="optMinEdge" data-i18n="lblMinEdge">Min Short Edge (px)</label>
+                  <input id="optMinEdge" type="number" min="100" max="4000" value="500" />
+                </div>
+                <div class="field">
+                  <label for="optMinSharpness" data-i18n="lblMinSharpness">Min Sharpness</label>
+                  <input id="optMinSharpness" type="number" step="1" min="0" value="22" />
+                </div>
+                <div class="field">
+                  <label for="optMmrLambda" data-i18n="lblMmrLambda">Diversity vs Score (MMR)</label>
+                  <input id="optMmrLambda" type="number" step="0.05" min="0.1" max="1" value="0.65" />
+                </div>
+                <div class="field">
+                  <label for="optLimitPerSource" data-i18n="lblSampleLimit">Sample Cap / Folder (blank = all)</label>
+                  <input id="optLimitPerSource" type="number" min="1" placeholder="All photos" />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="optEnableCaptions" checked />
+                  <span data-i18n="lblEnableCaptions">Generate bilingual (EN + ZH) titles & captions in Stage 3</span>
+                </label>
+                <div class="field">
+                  <label for="optPythonPath" data-i18n="lblPythonOverride">Optional Python Executable Override</label>
+                  <input id="optPythonPath" class="mono" type="text" placeholder="Auto-detect (.venv / system)" />
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Right Sticky Summary & Launch Rail -->
+        <aside class="workspace-rail">
+          <div class="panel rail-card">
+            <h3 data-i18n="launchCardTitle">Ready to Run</h3>
+            <p class="panel-desc" data-i18n="launchCardDesc">Settings save locally in config.local.json. API keys stay masked across reloads.</p>
+
+            <div class="rail-metrics">
+              <div class="rail-metric">
+                <span data-i18n="metricFolders">Configured Folders</span>
+                <strong class="mono" id="railSourceCount">0</strong>
+              </div>
+              <div class="rail-metric">
+                <span data-i18n="metricApiMode">Scoring Mode</span>
+                <strong class="mono" id="railApiMode">openai_compatible</strong>
+              </div>
+              <div class="rail-metric">
+                <span data-i18n="metricDbPhotos">Indexed Photos in DB</span>
+                <strong class="mono" id="railDbPhotos">0</strong>
+              </div>
+            </div>
+
+            <div class="rail-actions">
+              <button class="btn-primary btn-lg" type="button" id="btnStartCuration" data-i18n="btnStartFull">Start Curation Pipeline</button>
+              <button class="btn btn-lg" type="button" id="btnStartLocalOnly" data-i18n="btnStartLocal">Run Local Stages Only (0 → 1)</button>
+              <button class="btn-ghost" type="button" id="btnSaveConfigOnly" data-i18n="btnSaveConfig">Save Settings</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- TAB 2: LIVE PIPELINE MONITOR -->
+    <main class="view-container" id="viewPipeline">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="pipelineTitle">Live Pipeline Progress</h2>
+            <p class="panel-desc" id="pipelineSubtitle" data-i18n="pipelineIdle">Configure sources in Tab 1 or trigger stages below.</p>
+          </div>
+          <div class="action-row">
+            <button class="btn" type="button" id="btnRunStage23" data-i18n="btnResumeStage23">Run VLM Stages (2 → 3)</button>
+            <button class="btn-primary" type="button" id="btnPipelineRerun" data-i18n="btnRunAll">Run Full Pipeline</button>
+            <button class="btn-danger hidden" type="button" id="btnCancelRun" data-i18n="btnCancelRun">Cancel Run</button>
+            <button class="btn-accept hidden" type="button" id="btnGoReviewAfterRun" data-i18n="btnGoReview">Open Darkroom Review →</button>
+          </div>
+        </div>
+
+        <!-- 6-Step Stage Strip -->
+        <div class="stage-strip" id="stageStrip">
+          <div class="stage-node" data-stage="stage0"><span class="stage-idx mono">0</span><span class="stage-name" data-i18n="st0Name">Scan & Hash</span><span class="stage-state mono">pending</span></div>
+          <div class="stage-node" data-stage="stage1a"><span class="stage-idx mono">1A</span><span class="stage-name" data-i18n="st1aName">Quality & Privacy</span><span class="stage-state mono">pending</span></div>
+          <div class="stage-node" data-stage="stage1b"><span class="stage-idx mono">1B</span><span class="stage-name" data-i18n="st1bName">CLIP Aesthetic</span><span class="stage-state mono">pending</span></div>
+          <div class="stage-node" data-stage="stage1c"><span class="stage-idx mono">1C</span><span class="stage-name" data-i18n="st1cName">SemDeDup Pool</span><span class="stage-state mono">pending</span></div>
+          <div class="stage-node" data-stage="stage2"><span class="stage-idx mono">2</span><span class="stage-name" data-i18n="st2Name">Contact Sheets</span><span class="stage-state mono">pending</span></div>
+          <div class="stage-node" data-stage="stage3"><span class="stage-idx mono">3</span><span class="stage-name" data-i18n="st3Name">Finalists & Captions</span><span class="stage-state mono">pending</span></div>
+        </div>
+
+        <!-- Active Stage Progress Bar -->
+        <div class="progress-panel">
+          <div class="progress-meta">
+            <span class="mono" id="activeStageDetail">Waiting to start</span>
+            <span class="mono" id="activeStageCounter">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="activeStageBar" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="pipeline-columns">
+        <!-- Funnel Table & Token Metrics -->
+        <section class="panel">
+          <div class="panel-head compact">
+            <h3 data-i18n="funnelTitle">Curation Funnel Breakdown</h3>
+            <span class="mono muted-text" id="pipelineTokensLine">API calls: 0 · Tokens: 0</span>
+          </div>
+          <div class="table-wrap">
+            <table class="funnel-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colCategory">Category</th>
+                  <th class="num" data-i18n="colTotal">Total</th>
+                  <th class="num" data-i18n="colPrivacy">Privacy Rej</th>
+                  <th class="num" data-i18n="colStage2">Stage 2 Pool</th>
+                  <th class="num" data-i18n="colFinalists">Finalists</th>
+                  <th class="num" data-i18n="colAccepted">Accepted</th>
+                </tr>
+              </thead>
+              <tbody id="funnelTableBody">
+                <tr><td colspan="6" class="empty-cell">No photos indexed yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Live Contact Sheet Preview -->
+        <section class="panel">
+          <div class="panel-head compact">
+            <h3 data-i18n="sheetPreviewTitle">Latest Set-of-Mark Contact Sheet</h3>
+            <span class="mono muted-text" id="latestSheetMeta">—</span>
+          </div>
+          <div class="sheet-preview-box" id="latestSheetBox">
+            <span class="muted-text" data-i18n="noSheetYet">Rendered 3×3 contact sheets appear here during Stage 2.</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Live Logs -->
+      <section class="panel">
+        <div class="panel-head compact">
+          <h3 data-i18n="logsTitle">Engine Output Log</h3>
+          <button class="btn-ghost btn-xs" type="button" id="btnRefreshPipelineStats" data-i18n="btnRefresh">Refresh Stats</button>
+        </div>
+        <pre class="log-console mono" id="logConsole">Ready.</pre>
+      </section>
+    </main>
+
+    <!-- TAB 3: DARKROOM ACCEPT / DECLINE & EXPORT -->
+    <main class="view-container" id="viewReview">
+      <!-- Sticky Toolbar & Export Destination -->
+      <section class="review-bar">
+        <div class="review-filters">
+          <div class="pill-group" id="viewTabs">
+            <button class="pill active" data-view="finalists" data-i18n="viewFinalists">Finalists (MMR)</button>
+            <button class="pill" data-view="audited" data-i18n="viewAudited">Stage 3 Audited</button>
+            <button class="pill" data-view="approved" data-i18n="viewAccepted">Accepted</button>
+            <button class="pill" data-view="rejected" data-i18n="viewDeclined">Declined</button>
+            <button class="pill" data-view="privacy" data-i18n="viewPrivacy">Privacy Rejected</button>
+            <button class="pill" data-view="top_local" data-i18n="viewTopLocal">Top Local</button>
+            <button class="pill" data-view="sheets" data-i18n="viewSheets">Contact Sheets</button>
+          </div>
+          <div class="pill-group" id="catTabs">
+            <button class="pill active" data-cat="all" data-i18n="catAll">All</button>
+          </div>
+        </div>
+
+        <div class="review-export-bar">
+          <div class="decision-tally mono" id="decisionTally">
+            <span class="t-acc">Accepted: <b>0</b></span>
+            <span class="t-dec">Declined: <b>0</b></span>
+            <span class="t-pen">Pending: <b>0</b></span>
+          </div>
+
+          <div class="export-inline-controls">
+            <button class="btn-accept btn-sm" type="button" id="btnAcceptAllVisible" data-i18n="btnAcceptAll">Accept All Visible</button>
+            <div class="dest-pill">
+              <span class="dest-label" data-i18n="lblDestShort">Output:</span>
+              <code class="mono dest-path" id="reviewOutputPathDisplay">./data/exports</code>
+              <button class="btn-ghost btn-xs" type="button" id="btnReviewPickOutput" data-i18n="btnChange">Change</button>
+            </div>
+            <select class="select-sm" id="reviewExportMode" aria-label="Export Mode">
+              <option value="jpeg" data-i18n="optShortJpeg">Web JPEG</option>
+              <option value="copy" data-i18n="optShortCopy">Copy Raw</option>
+              <option value="manifest" data-i18n="optShortJson">JSON Only</option>
+            </select>
+            <label class="check-inline" title="Also include unreviewed pending finalists in export">
+              <input type="checkbox" id="reviewIncludeFinalists" />
+              <span data-i18n="lblIncludeFinalists">+ Finalists</span>
+            </label>
+            <button class="btn-primary btn-sm" type="button" id="btnExportNow" data-i18n="btnExportNow">Export Accepted</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="export-banner hidden" id="exportResultBanner"></div>
+
+      <!-- Photo Grid -->
+      <div class="photo-grid" id="photoGrid"></div>
+    </main>
+  </div>
+
+  <!-- Optical Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="lightboxModal">
+    <div class="lightbox-dialog" id="lightboxBox">
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="" alt="Full preview" />
+        <button class="stage-nav prev" id="btnPrevPhoto" type="button" title="Previous (←)">‹</button>
+        <button class="stage-nav next" id="btnNextPhoto" type="button" title="Next (→)">›</button>
+      </div>
+      <aside class="lightbox-inspector">
+        <div class="inspector-top">
+          <span class="mono accent-text" id="modalMeta">#0</span>
+          <button class="btn-ghost btn-xs mono" id="btnCloseModal" type="button">ESC</button>
+        </div>
+
+        <div class="decision-buttons">
+          <button class="btn-accept" type="button" id="btnModalAccept" data-i18n="btnModalAccept">Accept (A)</button>
+          <button class="btn-decline" type="button" id="btnModalDecline" data-i18n="btnModalDecline">Decline (X)</button>
+          <button class="btn-ghost" type="button" id="btnModalReset" data-i18n="btnModalReset">Reset (U)</button>
+        </div>
+
+        <div class="reason-box" id="modalReason">—</div>
+
+        <div class="meta-form">
+          <div class="field-sm"><label>Title (EN)</label><input id="fTitleEn" /></div>
+          <div class="field-sm"><label>标题 (ZH)</label><input id="fTitleZh" /></div>
+          <div class="field-sm"><label>Location (EN)</label><input id="fLocEn" /></div>
+          <div class="field-sm"><label>地点 (ZH)</label><input id="fLocZh" /></div>
+          <div class="field-sm"><label>Caption (EN)</label><textarea id="fCapEn"></textarea></div>
+          <div class="field-sm"><label>图注 (ZH)</label><textarea id="fCapZh"></textarea></div>
+          <button class="btn" type="button" id="btnSaveMeta" data-i18n="btnSaveMeta">Save Metadata Edits</button>
+        </div>
+
+        <div class="file-path-readout mono" id="modalFile"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Server Directory Browser Modal -->
+  <div class="modal-backdrop hidden" id="dirModal">
+    <div class="picker-dialog">
+      <div class="picker-head">
+        <h3 id="dirModalTitle" data-i18n="dirPickerTitle">Choose Folder(s)</h3>
+        <button class="btn-ghost btn-xs" type="button" id="btnCloseDirModal">✕</button>
+      </div>
+      <div class="picker-body">
+        <aside class="picker-roots" id="dirRootsList"></aside>
+        <div class="picker-browser">
+          <div class="picker-pathbar">
+            <button class="btn-ghost btn-xs" type="button" id="btnDirUp" data-i18n="btnDirUp">Up ↑</button>
+            <input class="mono" id="dirPathInput" type="text" />
+            <button class="btn btn-xs" type="button" id="btnDirGo" data-i18n="btnGo">Go</button>
+          </div>
+          <div class="picker-status mono" id="dirCurrentStats">—</div>
+          <div class="picker-entries" id="dirEntriesList"></div>
+        </div>
+      </div>
+      <div class="picker-foot">
+        <span class="muted-text mono" id="dirSelectionSummary"></span>
+        <div class="action-row">
+          <button class="btn-ghost" type="button" id="btnCancelDirModal" data-i18n="btnCancel">Cancel</button>
+          <button class="btn" type="button" id="btnUseCurrentDir" data-i18n="btnUseCurrentDir">Select Current Folder</button>
+          <button class="btn-primary hidden" type="button" id="btnAddCheckedDirs" data-i18n="btnAddCheckedDirs">Add Checked Folders</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paste Paths Modal -->
+  <div class="modal-backdrop hidden" id="pasteModal">
+    <div class="paste-dialog">
+      <div class="picker-head">
+        <h3 data-i18n="pasteTitle">Batch Add Folder Paths</h3>
+        <button class="btn-ghost btn-xs" type="button" id="btnClosePasteModal">✕</button>
+      </div>
+      <div class="paste-body">
+        <p class="panel-desc" data-i18n="pasteDesc">Paste one folder path per line (quotes are trimmed automatically).</p>
+        <textarea class="mono" id="pastePathsText" rows="6" placeholder="D:\Photos\Food&#10;D:\Photos\Travel"></textarea>
+        <div class="form-grid-2">
+          <div class="field-sm">
+            <label for="pasteDefaultCat" data-i18n="lblPasteCat">Default Category (blank = folder name)</label>
+            <input id="pasteDefaultCat" placeholder="auto" />
+          </div>
+          <div class="field-sm">
+            <label for="pasteDefaultPrivacy" data-i18n="lblPastePrivacy">Privacy Rule</label>
+            <select id="pasteDefaultPrivacy">
+              <option value="warn">Warn Only</option>
+              <option value="strict">Strict (No Front Faces)</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="picker-foot">
+        <span></span>
+        <div class="action-row">
+          <button class="btn-ghost" type="button" id="btnCancelPasteModal" data-i18n="btnCancel">Cancel</button>
+          <button class="btn-primary" type="button" id="btnConfirmPastePaths" data-i18n="btnAddFolders">Add Folders</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kbd-bar mono hidden" id="kbdHintBar">←/→ Navigate · A Accept · X Decline · U Reset · Space Preview · E Edit</div>
+  <div class="toast" id="toast"></div>
+
+  <datalist id="categorySuggestions">
+    <option value="general"></option>
+    <option value="food"></option>
+    <option value="travel"></option>
+    <option value="architecture"></option>
+    <option value="street"></option>
+    <option value="portrait"></option>
+    <option value="nature"></option>
+    <option value="event"></option>
+  </datalist>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

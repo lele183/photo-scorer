@@ -1,0 +1,32 @@
+{
+  "name": "photo-scorer",
+  "version": "1.0.0",
+  "description": "Standalone local-first, AI-Agent-friendly 4-stage photo scoring, curation, darkroom Accept/Decline web app & CLI.",
+  "type": "module",
+  "private": false,
+  "bin": {
+    "photo-scorer": "./bin/photo-scorer.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node bin/photo-scorer.mjs serve --open",
+    "dev": "node bin/photo-scorer.mjs serve",
+    "review": "node bin/photo-scorer.mjs review --open",
+    "setup": "node bin/photo-scorer.mjs setup",
+    "doctor": "node bin/photo-scorer.mjs doctor",
+    "cli": "node bin/photo-scorer.mjs",
+    "test": "node --test tests/server.test.mjs"
+  },
+  "keywords": [
+    "photo-curation",
+    "photo-scoring",
+    "clip",
+    "vision-llm",
+    "ai-agent",
+    "darkroom",
+    "local-first"
+  ],
+  "license": "MIT"
+}

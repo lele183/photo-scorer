@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+venv/
+data/
+config.local.json
+.env
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+.pytest_cache/
+tmp/
+dist/
